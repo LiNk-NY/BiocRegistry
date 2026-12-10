@@ -1,0 +1,6 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.github$
+^\.positai$
+^\.claude$
+^README\.Rmd$

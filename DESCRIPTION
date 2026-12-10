@@ -1,0 +1,37 @@
+Package: BiocRegistry
+Type: Package
+Title: Client for the Bioconductor Package Registry
+Version: 0.99.0
+Authors@R: person(
+    "Marcel", "Ramos", , "marcel.ramos@sph.cuny.edu", c("aut", "cre"),
+    c(ORCID = "0000-0002-3242-0582")
+    )
+Description: Reads the Bioconductor registry, which serves package metadata,
+    dependencies and reverse dependencies, r-universe check results and
+    propagation decisions as a few JSON files per Bioconductor version. Returns
+    tidy tables of the package index, per-platform check results and the rules
+    that decided whether each package propagates, and inspects individual
+    r-universe build jobs: their check logs and the dependency versions they
+    were built against. The registry is experimental.
+License: Artistic-2.0
+Depends: R (>= 4.6.0)
+Imports:
+    httr2,
+    jsonlite,
+    stats,
+    tibble,
+    utils,
+    vctrs
+Suggests:
+    BiocStyle,
+    curl,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0),
+    withr
+VignetteBuilder: knitr
+biocViews: Software, Infrastructure
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2
