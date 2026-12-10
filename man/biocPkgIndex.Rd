@@ -42,8 +42,9 @@ cached; see the \emph{Caching} section of \link{registry}.
 
 The index lists the packages the registry currently publishes. A package
 that the propagation gate blocked in this version, and that has no
-earlier publication, is absent (see \code{\link[=biocGateDecisions]{biocGateDecisions()}} for why), so
-the index can have fewer packages than \code{BiocPkgTools::biocPkgList()}.
+earlier publication, is absent (\code{BiocPropagate::biocGateDecisions()}
+says why), so the index can have fewer packages than
+\code{BiocPkgTools::biocPkgList()}.
 
 Reverse dependencies (\code{dependsOnMe}, \code{importsMe}, \code{suggestsMe},
 \code{linksToMe}) list Bioconductor packages only; CRAN packages are not
@@ -61,7 +62,7 @@ idx$importsMe[[match("limma", idx$Package)]]
 Other registry:
 \code{\link[=biocChecksData]{biocChecksData()}},
 \code{\link[=biocJob]{biocJob()}},
-\code{\link[=biocPkgRegistryInfo]{biocPkgRegistryInfo()}},
-\code{\link[=biocRegistryVersions]{biocRegistryVersions()}}
+\code{\link[=biocRegistryVersions]{biocRegistryVersions()}},
+\code{\link[=registryURL]{registryURL()}}
 }
 \concept{registry}

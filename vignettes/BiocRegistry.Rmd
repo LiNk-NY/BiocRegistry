@@ -30,7 +30,9 @@ knitr::opts_chunk$set(eval = reachable, collapse = TRUE)
 The Bioconductor registry serves package metadata, reverse dependencies and
 r-universe check results as a few JSON files per Bioconductor version.
 `BiocRegistry` reads it, instead of downloading and parsing `VIEWS`,
-`PACKAGES` and `BUILD_STATUS_DB.txt`.
+`PACKAGES` and `BUILD_STATUS_DB.txt`. It is meant for developers of tools
+built on the registry; the BiocPropagate package provides user-facing
+tables of check results and propagation decisions.
 
 The registry is **experimental**: it is a shadow deployment and its address
 will change. Set the `BiocRegistry.url` option or the `BIOCREGISTRY_URL`
@@ -52,7 +54,7 @@ tail(biocRegistryVersions())
 `biocPkgIndex()` returns one row per package, with dependencies and reverse
 dependencies as list columns. Reverse dependencies list Bioconductor
 packages only. The index holds the packages the registry publishes, so a
-package blocked from propagating (see `biocGateDecisions()` below) is not
+package blocked from propagating (see `biocChecksData()` below) is not
 in it.
 
 ```{r index}
@@ -69,46 +71,48 @@ core <- idx[grepl("maintainer@bioconductor.org", idx$Maintainer), ]
 head(core$Package)
 ```
 
-# Check results and propagation
+# Check results and propagation decisions
 
-A built package reaches users only if it *propagates*: the registry's gate
-checks the build status, the check results on each platform family, the
-version bump and the dependencies, and publishes the new version only if
-every rule passes.
-
-`biocCheckResults()` gives the r-universe check result of each package on
-each build configuration, and `biocGateDecisions()` the rules that decided
-whether each package propagates. Both read the same file; fetch it once
-with `biocChecksData()` and pass it as `checks`:
+`biocChecksData()` returns the registry's `checks.json` as parsed: for each
+package, the r-universe check result of every build configuration, the
+propagation gate's decision and the rules behind it, and any newer build
+that failed. The BiocPropagate package turns this into tables
+(`BiocPropagate::biocCheckResults()`, `BiocPropagate::biocGateDecisions()`)
+and accepts the object as `checks =`, so the file is fetched once.
 
 ```{r checks}
 x <- biocChecksData("release", "software")
 x
-res <- biocCheckResults(checks = x, packages = "limma")
-res[, c("config", "r", "check", "gating")]
-
-gate <- biocGateDecisions(checks = x)
-## packages that do not propagate, and why
-head(gate[!gate$ok, c("Package", "rule", "detail")])
-```
-
-`biocPkgRegistryInfo()` summarises one package:
-
-```{r info}
-biocPkgRegistryInfo("limma")
+limma <- x$software$limma
+limma$gate$propagate
+configs <- vapply(limma$jobs, `[[`, character(1), "config")
+checks <- vapply(limma$jobs, `[[`, character(1), "check")
+setNames(checks, configs)
 ```
 
 # Build jobs
 
-Job ids from `biocCheckResults()` lead to a job's check logs and the
+Each job in `biocChecksData()` leads to the job's check logs and the
 dependency versions it was built against. `biocJobDepsDiff()` lists the
 dependencies whose versions changed since the last passing job of the same
 configuration, a quick way to find what broke a build.
 
 ```{r jobs}
-job <- res$job[res$config %in% "linux-release-x86_64"][1]
+job <- limma$jobs[[match("linux-release-x86_64", configs)]]$job
 head(biocJobCheckLog(job), 10)
 biocJobDepsDiff(job)
+```
+
+# Other endpoints
+
+`registryJSON()` requests any registry endpoint with the same base URL,
+error handling and retries, and `registryVersion()` resolves `"release"`
+and `"devel"` to version numbers:
+
+```{r lowlevel}
+registryVersion("devel")
+info <- registryJSON(paste0("api/v1/packages/", registryVersion(), "/limma"))
+info$current$version
 ```
 
 # Caching

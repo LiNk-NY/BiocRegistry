@@ -1,11 +1,15 @@
 #' BiocRegistry: a client for the Bioconductor registry (experimental)
 #'
 #' @description
-#' BiocRegistry reads package metadata, reverse dependencies, r-universe check
-#' results and propagation decisions from the Bioconductor registry
-#' (`registry-next`). The registry serves these as a few JSON files per
-#' Bioconductor version, so there is no need to download and parse `VIEWS`,
-#' `PACKAGES` and `BUILD_STATUS_DB.txt`.
+#' BiocRegistry is a client for the Bioconductor registry (`registry-next`),
+#' for developers of tools that use it. It reads package metadata, reverse
+#' dependencies, r-universe check results, propagation decisions and build
+#' jobs. The registry serves these as a few JSON files per Bioconductor
+#' version, so there is no need to download and parse `VIEWS`, `PACKAGES`
+#' and `BUILD_STATUS_DB.txt`. [registryJSON()] reaches any other endpoint.
+#'
+#' For user-facing tables of check results and propagation decisions, see the
+#' BiocPropagate package, which is built on BiocRegistry.
 #'
 #' **The package is experimental.** The registry is a shadow deployment:
 #' nothing reads from it yet, its hostname will change, and fields may be
@@ -29,8 +33,10 @@
 #' MB at most) and parse in well under a second.
 #'
 #' To avoid fetching a file twice:
-#' * fetch check results once with [biocChecksData()] and pass the result as
-#'   `checks =` to [biocCheckResults()] and [biocGateDecisions()];
+#' * fetch check results once with [biocChecksData()] and pass the result to
+#'   every function that needs it, e.g. as `checks =` to
+#'   `BiocPropagate::biocCheckResults()` and
+#'   `BiocPropagate::biocGateDecisions()`;
 #' * long-running consumers, such as Shiny apps, should cache results
 #'   themselves (e.g. with `shiny::bindCache()`), where the right lifetime
 #'   is known.
@@ -41,8 +47,7 @@
 #' network failure) and `url`.
 #'
 #' @seealso [biocRegistryVersions()], [biocPkgIndex()], [biocChecksData()],
-#'   [biocCheckResults()], [biocGateDecisions()], [biocPkgRegistryInfo()],
-#'   [biocJob()]
+#'   [biocJob()], [registryJSON()]
 #'
 #' @name BiocRegistry-package
 #' @aliases BiocRegistry registry biocregistry_error
@@ -193,11 +198,6 @@
     if (is.null(v) || !length(v)) NA else as.logical(v[[1L]])
 }
 
-.reg_num <- function(x, field) {
-    v <- x[[field]]
-    if (is.null(v) || !length(v)) NA_real_ else as.numeric(v[[1L]])
-}
-
 .reg_chrv <- function(x, field) {
     v <- x[[field]]
     if (is.null(v))
@@ -214,10 +214,54 @@
     if (is.numeric(v)) formatC(v, format = "f", digits = 0) else as.character(v)
 }
 
-.reg_time <- function(x) {
-    x[!nzchar(x)] <- NA_character_
-    as.POSIXct(
-        sub("(\\.[0-9]+)?(Z|[+-]00:?00)$", "", x),
-        format = "%Y-%m-%dT%H:%M:%S", tz = "UTC"
-    )
+#' Low-level access to the Bioconductor registry (experimental)
+#'
+#' Helpers for packages built on BiocRegistry that need registry endpoints
+#' the higher-level functions do not cover. They apply the same base URL,
+#' user agent, timeout, retries and error handling. See [registry] for the
+#' registry's status and endpoints.
+#'
+#' @param path `character(1)` A path relative to the registry's base URL,
+#'   such as `"api/v1/packages/release/limma"`.
+#'
+#' @param query `list()` Named query parameters, such as
+#'   `list(repo = "bioc")`.
+#'
+#' @inheritParams biocPkgIndex
+#'
+#' @return `registryURL()`: `character(1)`, the base URL, without a trailing
+#'   slash.
+#'
+#' @family registry
+#'
+#' @examples
+#' registryURL()
+#' registryVersion("release")
+#' str(registryJSON("packages/versions.json"), max.level = 1)
+#' @export
+registryURL <- function() {
+    .registry_url()
+}
+
+#' @rdname registryURL
+#'
+#' @return `registryJSON()`: the response parsed with
+#'   `jsonlite::fromJSON(simplifyVector = FALSE)`, or `NULL` for a 404. Other
+#'   HTTP errors and network failures raise a `biocregistry_error`.
+#'
+#' @export
+registryJSON <- function(path, query = list()) {
+    stopifnot(is.character(path), length(path) == 1L, !is.na(path))
+    .registry_json(sub("^/+", "", path), query)
+}
+
+#' @rdname registryURL
+#'
+#' @return `registryVersion()`: `character(1)`, the Bioconductor version
+#'   number `version` resolves to, e.g. `"3.24"` for `"release"`. An error
+#'   for a version the registry does not know.
+#'
+#' @export
+registryVersion <- function(version = "release") {
+    .registry_version(version)
 }

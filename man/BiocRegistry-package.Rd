@@ -8,11 +8,15 @@
 \alias{biocregistry_error}
 \title{BiocRegistry: a client for the Bioconductor registry (experimental)}
 \description{
-BiocRegistry reads package metadata, reverse dependencies, r-universe check
-results and propagation decisions from the Bioconductor registry
-(\code{registry-next}). The registry serves these as a few JSON files per
-Bioconductor version, so there is no need to download and parse \code{VIEWS},
-\code{PACKAGES} and \code{BUILD_STATUS_DB.txt}.
+BiocRegistry is a client for the Bioconductor registry (\code{registry-next}),
+for developers of tools that use it. It reads package metadata, reverse
+dependencies, r-universe check results, propagation decisions and build
+jobs. The registry serves these as a few JSON files per Bioconductor
+version, so there is no need to download and parse \code{VIEWS}, \code{PACKAGES}
+and \code{BUILD_STATUS_DB.txt}. \code{\link[=registryJSON]{registryJSON()}} reaches any other endpoint.
+
+For user-facing tables of check results and propagation decisions, see the
+BiocPropagate package, which is built on BiocRegistry.
 
 \strong{The package is experimental.} The registry is a shadow deployment:
 nothing reads from it yet, its hostname will change, and fields may be
@@ -44,8 +48,10 @@ MB at most) and parse in well under a second.
 
 To avoid fetching a file twice:
 \itemize{
-\item fetch check results once with \code{\link[=biocChecksData]{biocChecksData()}} and pass the result as
-\verb{checks =} to \code{\link[=biocCheckResults]{biocCheckResults()}} and \code{\link[=biocGateDecisions]{biocGateDecisions()}};
+\item fetch check results once with \code{\link[=biocChecksData]{biocChecksData()}} and pass the result to
+every function that needs it, e.g. as \verb{checks =} to
+\code{BiocPropagate::biocCheckResults()} and
+\code{BiocPropagate::biocGateDecisions()};
 \item long-running consumers, such as Shiny apps, should cache results
 themselves (e.g. with \code{shiny::bindCache()}), where the right lifetime
 is known.
@@ -61,8 +67,7 @@ network failure) and \code{url}.
 
 \seealso{
 \code{\link[=biocRegistryVersions]{biocRegistryVersions()}}, \code{\link[=biocPkgIndex]{biocPkgIndex()}}, \code{\link[=biocChecksData]{biocChecksData()}},
-\code{\link[=biocCheckResults]{biocCheckResults()}}, \code{\link[=biocGateDecisions]{biocGateDecisions()}}, \code{\link[=biocPkgRegistryInfo]{biocPkgRegistryInfo()}},
-\code{\link[=biocJob]{biocJob()}}
+\code{\link[=biocJob]{biocJob()}}, \code{\link[=registryJSON]{registryJSON()}}
 }
 \author{
 \strong{Maintainer}: Marcel Ramos \email{marcel.ramos@sph.cuny.edu} (\href{https://orcid.org/0000-0002-3242-0582}{ORCID})

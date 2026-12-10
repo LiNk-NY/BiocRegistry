@@ -8,11 +8,12 @@ Authors@R: person(
     )
 Description: Reads the Bioconductor registry, which serves package metadata,
     dependencies and reverse dependencies, r-universe check results and
-    propagation decisions as a few JSON files per Bioconductor version. Returns
-    tidy tables of the package index, per-platform check results and the rules
-    that decided whether each package propagates, and inspects individual
-    r-universe build jobs: their check logs and the dependency versions they
-    were built against. The registry is experimental.
+    propagation decisions as a few JSON files per Bioconductor version. Meant
+    for developers of tools built on the registry: returns the package index
+    as a tidy table, the check results and propagation decisions as parsed,
+    details of r-universe build jobs (check logs and the dependency versions
+    they were built against), and low-level helpers to reach any registry
+    endpoint. The registry is experimental.
 License: Artistic-2.0
 Depends: R (>= 4.6.0)
 Imports:

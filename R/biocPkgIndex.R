@@ -91,8 +91,9 @@ biocRegistryVersions <- function() {
 #'
 #' The index lists the packages the registry currently publishes. A package
 #' that the propagation gate blocked in this version, and that has no
-#' earlier publication, is absent (see [biocGateDecisions()] for why), so
-#' the index can have fewer packages than `BiocPkgTools::biocPkgList()`.
+#' earlier publication, is absent (`BiocPropagate::biocGateDecisions()`
+#' says why), so the index can have fewer packages than
+#' `BiocPkgTools::biocPkgList()`.
 #'
 #' Reverse dependencies (`dependsOnMe`, `importsMe`, `suggestsMe`,
 #' `linksToMe`) list Bioconductor packages only; CRAN packages are not

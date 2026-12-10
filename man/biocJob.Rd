@@ -46,7 +46,7 @@ The registry keeps a record of each r-universe build job it has seen:
 the job's result, its sibling jobs (the other configurations built from
 the same commit), the last job of the same configuration that passed,
 the check logs and the versions of the packages it was built against.
-Job ids appear in the \code{job} column of \code{\link[=biocCheckResults]{biocCheckResults()}}. See
+Job ids appear in the \code{jobs} of each package in \code{\link[=biocChecksData]{biocChecksData()}}. See
 \link{registry} for the registry's status and configuration.
 }
 \details{
@@ -55,8 +55,9 @@ MB; it is at \verb{<registry>/logs/<job>}, with \verb{<registry>} the URL in the
 \emph{Base URL} section of \link{registry}.
 }
 \examples{
-res <- biocCheckResults(packages = "limma")
-job <- res$job[res$config \%in\% "linux-release-x86_64"][1]
+jobs <- biocChecksData("release")$software$limma$jobs
+configs <- vapply(jobs, `[[`, character(1), "config")
+job <- jobs[[match("linux-release-x86_64", configs)]]$job
 biocJob(job)$check
 head(biocJobCheckLog(job))
 head(biocJobBuildEnv(job)$deps)
@@ -66,7 +67,7 @@ biocJobDepsDiff(job)
 Other registry:
 \code{\link[=biocChecksData]{biocChecksData()}},
 \code{\link[=biocPkgIndex]{biocPkgIndex()}},
-\code{\link[=biocPkgRegistryInfo]{biocPkgRegistryInfo()}},
-\code{\link[=biocRegistryVersions]{biocRegistryVersions()}}
+\code{\link[=biocRegistryVersions]{biocRegistryVersions()}},
+\code{\link[=registryURL]{registryURL()}}
 }
 \concept{registry}

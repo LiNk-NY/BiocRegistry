@@ -20,7 +20,7 @@
 #' the job's result, its sibling jobs (the other configurations built from
 #' the same commit), the last job of the same configuration that passed,
 #' the check logs and the versions of the packages it was built against.
-#' Job ids appear in the `job` column of [biocCheckResults()]. See
+#' Job ids appear in the `jobs` of each package in [biocChecksData()]. See
 #' [registry] for the registry's status and configuration.
 #'
 #' No function here downloads the full build log, which can be hundreds of
@@ -37,8 +37,9 @@
 #' @family registry
 #'
 #' @examples
-#' res <- biocCheckResults(packages = "limma")
-#' job <- res$job[res$config %in% "linux-release-x86_64"][1]
+#' jobs <- biocChecksData("release")$software$limma$jobs
+#' configs <- vapply(jobs, `[[`, character(1), "config")
+#' job <- jobs[[match("linux-release-x86_64", configs)]]$job
 #' biocJob(job)$check
 #' head(biocJobCheckLog(job))
 #' head(biocJobBuildEnv(job)$deps)
