@@ -20,7 +20,12 @@ biocJobDepsDiff(job)
 number is accepted too.}
 
 \item{file}{\code{character(1)} The name of a captured file, such as
-\code{"00check.log"} (the default), \code{"00install.out"} or a test's \code{.Rout}.}
+\code{"00check.log"} (the default), \code{"00install.out"} or a test's \code{.Rout}.
+Which files are captured depends on the job's configuration:
+\verb{00check.log} comes from the platform jobs (e.g. \code{linux-devel-x86_64});
+a \code{bioc-checks} job has \verb{00BiocCheck.log}, \verb{00BiocCheck.json} and
+\code{output.log} instead, and a \code{source} job that failed may have only
+\code{error}.}
 }
 \value{
 \code{biocJob()}: a list, the job's record, with elements including

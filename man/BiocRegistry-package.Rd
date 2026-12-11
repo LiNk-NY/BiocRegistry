@@ -13,7 +13,8 @@ for developers of tools that use it. It reads package metadata, reverse
 dependencies, r-universe check results, propagation decisions and build
 jobs. The registry serves these as a few JSON files per Bioconductor
 version, so there is no need to download and parse \code{VIEWS}, \code{PACKAGES}
-and \code{BUILD_STATUS_DB.txt}. \code{\link[=registryJSON]{registryJSON()}} reaches any other endpoint.
+and \code{BUILD_STATUS_DB.txt}. \code{\link[=registryJSON]{registryJSON()}} reaches any other GET
+endpoint.
 
 \code{\link[=biocCheckResults]{biocCheckResults()}} and \code{\link[=biocGateDecisions]{biocGateDecisions()}} turn check results and
 propagation decisions into tables, and \code{\link[=biocPkgRegistryInfo]{biocPkgRegistryInfo()}} summarises

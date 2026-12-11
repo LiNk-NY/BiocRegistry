@@ -54,6 +54,11 @@ biocJob <- function(job) {
 #'
 #' @param file `character(1)` The name of a captured file, such as
 #'   `"00check.log"` (the default), `"00install.out"` or a test's `.Rout`.
+#'   Which files are captured depends on the job's configuration:
+#'   `00check.log` comes from the platform jobs (e.g. `linux-devel-x86_64`);
+#'   a `bioc-checks` job has `00BiocCheck.log`, `00BiocCheck.json` and
+#'   `output.log` instead, and a `source` job that failed may have only
+#'   `error`.
 #'
 #' @return `biocJobCheckLog()`: a `character()` vector, the lines of `file`.
 #'   The error message lists the available files when `file` is not one of

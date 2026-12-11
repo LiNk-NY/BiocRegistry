@@ -6,7 +6,8 @@
 #' dependencies, r-universe check results, propagation decisions and build
 #' jobs. The registry serves these as a few JSON files per Bioconductor
 #' version, so there is no need to download and parse `VIEWS`, `PACKAGES`
-#' and `BUILD_STATUS_DB.txt`. [registryJSON()] reaches any other endpoint.
+#' and `BUILD_STATUS_DB.txt`. [registryJSON()] reaches any other GET
+#' endpoint.
 #'
 #' [biocCheckResults()] and [biocGateDecisions()] turn check results and
 #' propagation decisions into tables, and [biocPkgRegistryInfo()] summarises
@@ -233,7 +234,8 @@
 #' Helpers for packages built on BiocRegistry that need registry endpoints
 #' the higher-level functions do not cover. They apply the same base URL,
 #' user agent, timeout, retries and error handling. See [registry] for the
-#' registry's status and endpoints.
+#' registry's status and endpoints. `registryJSON()` makes GET requests only,
+#' so it cannot reach `POST /gate`.
 #'
 #' @param path `character(1)` A path relative to the registry's base URL,
 #'   such as `"api/v1/packages/release/limma"`.
@@ -259,7 +261,7 @@ registryURL <- function() {
 
 #' @rdname registryURL
 #'
-#' @return `registryJSON()`: the response parsed with
+#' @return `registryJSON()`: the response to a GET request, parsed with
 #'   `jsonlite::fromJSON(simplifyVector = FALSE)`, or `NULL` for a 404. Other
 #'   HTTP errors and network failures raise a `biocregistry_error`.
 #'

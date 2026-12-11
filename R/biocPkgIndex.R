@@ -44,8 +44,10 @@ biocRegistryVersions <- function() {
         rep(path, length(repos)),
         lapply(unname(repos), function(r) list(repo = r))
     )
-    ## an unknown version is caught by .registry_version(); NULL here means
-    ## the repository has nothing published
+    ## .registry_version() has already resolved the version, so a 404 (NULL)
+    ## is not expected: the registry returns 404 only for a role ('release'
+    ## or 'devel') no version holds, and {} for a repository with nothing
+    ## published. Treat a 404 as empty too.
     res <- lapply(res, function(x) if (is.null(x)) list() else x)
     names(res) <- names(repos)
     structure(

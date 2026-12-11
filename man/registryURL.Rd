@@ -26,7 +26,7 @@ such as \code{"api/v1/packages/release/limma"}.}
 \code{registryURL()}: \code{character(1)}, the base URL, without a trailing
 slash.
 
-\code{registryJSON()}: the response parsed with
+\code{registryJSON()}: the response to a GET request, parsed with
 \code{jsonlite::fromJSON(simplifyVector = FALSE)}, or \code{NULL} for a 404. Other
 HTTP errors and network failures raise a \code{biocregistry_error}.
 
@@ -38,7 +38,8 @@ for a version the registry does not know.
 Helpers for packages built on BiocRegistry that need registry endpoints
 the higher-level functions do not cover. They apply the same base URL,
 user agent, timeout, retries and error handling. See \link{registry} for the
-registry's status and endpoints.
+registry's status and endpoints. \code{registryJSON()} makes GET requests only,
+so it cannot reach \code{POST /gate}.
 }
 \examples{
 registryURL()
