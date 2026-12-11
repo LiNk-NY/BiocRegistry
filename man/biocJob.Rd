@@ -65,8 +65,10 @@ biocJobDepsDiff(job)
 }
 \seealso{
 Other registry:
+\code{\link[=biocCheckResults]{biocCheckResults()}},
 \code{\link[=biocChecksData]{biocChecksData()}},
 \code{\link[=biocPkgIndex]{biocPkgIndex()}},
+\code{\link[=biocPkgRegistryInfo]{biocPkgRegistryInfo()}},
 \code{\link[=biocRegistryVersions]{biocRegistryVersions()}},
 \code{\link[=registryURL]{registryURL()}}
 }

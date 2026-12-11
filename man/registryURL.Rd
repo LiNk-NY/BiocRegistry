@@ -47,9 +47,11 @@ str(registryJSON("packages/versions.json"), max.level = 1)
 }
 \seealso{
 Other registry:
+\code{\link[=biocCheckResults]{biocCheckResults()}},
 \code{\link[=biocChecksData]{biocChecksData()}},
 \code{\link[=biocJob]{biocJob()}},
 \code{\link[=biocPkgIndex]{biocPkgIndex()}},
+\code{\link[=biocPkgRegistryInfo]{biocPkgRegistryInfo()}},
 \code{\link[=biocRegistryVersions]{biocRegistryVersions()}}
 }
 \concept{registry}

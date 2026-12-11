@@ -15,8 +15,9 @@ jobs. The registry serves these as a few JSON files per Bioconductor
 version, so there is no need to download and parse \code{VIEWS}, \code{PACKAGES}
 and \code{BUILD_STATUS_DB.txt}. \code{\link[=registryJSON]{registryJSON()}} reaches any other endpoint.
 
-For user-facing tables of check results and propagation decisions, see the
-BiocPropagate package, which is built on BiocRegistry.
+\code{\link[=biocCheckResults]{biocCheckResults()}} and \code{\link[=biocGateDecisions]{biocGateDecisions()}} turn check results and
+propagation decisions into tables, and \code{\link[=biocPkgRegistryInfo]{biocPkgRegistryInfo()}} summarises
+one package's record.
 
 \strong{The package is experimental.} The registry is a shadow deployment:
 nothing reads from it yet, its hostname will change, and fields may be
@@ -50,8 +51,7 @@ To avoid fetching a file twice:
 \itemize{
 \item fetch check results once with \code{\link[=biocChecksData]{biocChecksData()}} and pass the result to
 every function that needs it, e.g. as \verb{checks =} to
-\code{BiocPropagate::biocCheckResults()} and
-\code{BiocPropagate::biocGateDecisions()};
+\code{\link[=biocCheckResults]{biocCheckResults()}} and \code{\link[=biocGateDecisions]{biocGateDecisions()}};
 \item long-running consumers, such as Shiny apps, should cache results
 themselves (e.g. with \code{shiny::bindCache()}), where the right lifetime
 is known.

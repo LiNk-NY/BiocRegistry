@@ -91,8 +91,7 @@ biocRegistryVersions <- function() {
 #'
 #' The index lists the packages the registry currently publishes. A package
 #' that the propagation gate blocked in this version, and that has no
-#' earlier publication, is absent (`BiocPropagate::biocGateDecisions()`
-#' says why), so the index can have fewer packages than
+#' earlier publication, is absent ([biocGateDecisions()] says why), so the index can have fewer packages than
 #' `BiocPkgTools::biocPkgList()`.
 #'
 #' Reverse dependencies (`dependsOnMe`, `importsMe`, `suggestsMe`,

@@ -34,9 +34,8 @@ configuration.
 }
 \details{
 This is the raw data. For tables of check results and gate decisions, see
-\code{BiocPropagate::biocCheckResults()} and \code{BiocPropagate::biocGateDecisions()},
-which accept the object returned here as \verb{checks =}, so the file is
-fetched once for both.
+\code{\link[=biocCheckResults]{biocCheckResults()}} and \code{\link[=biocGateDecisions]{biocGateDecisions()}}, which accept the object
+returned here as \verb{checks =}, so the file is fetched once for both.
 }
 \examples{
 x <- biocChecksData("release", "software")
@@ -47,8 +46,10 @@ vapply(limma$jobs, `[[`, character(1), "check")
 }
 \seealso{
 Other registry:
+\code{\link[=biocCheckResults]{biocCheckResults()}},
 \code{\link[=biocJob]{biocJob()}},
 \code{\link[=biocPkgIndex]{biocPkgIndex()}},
+\code{\link[=biocPkgRegistryInfo]{biocPkgRegistryInfo()}},
 \code{\link[=biocRegistryVersions]{biocRegistryVersions()}},
 \code{\link[=registryURL]{registryURL()}}
 }

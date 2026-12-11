@@ -30,9 +30,9 @@ knitr::opts_chunk$set(eval = reachable, collapse = TRUE)
 The Bioconductor registry serves package metadata, reverse dependencies and
 r-universe check results as a few JSON files per Bioconductor version.
 `BiocRegistry` reads it, instead of downloading and parsing `VIEWS`,
-`PACKAGES` and `BUILD_STATUS_DB.txt`. It is meant for developers of tools
-built on the registry; the BiocPropagate package provides user-facing
-tables of check results and propagation decisions.
+`PACKAGES` and `BUILD_STATUS_DB.txt`. It returns tables of check results
+and propagation decisions, and lower-level access for developers of tools
+built on the registry.
 
 The registry is **experimental**: it is a shadow deployment and its address
 will change. Set the `BiocRegistry.url` option or the `BIOCREGISTRY_URL`
@@ -73,21 +73,41 @@ head(core$Package)
 
 # Check results and propagation decisions
 
-`biocChecksData()` returns the registry's `checks.json` as parsed: for each
-package, the r-universe check result of every build configuration, the
-propagation gate's decision and the rules behind it, and any newer build
-that failed. The BiocPropagate package turns this into tables
-(`BiocPropagate::biocCheckResults()`, `BiocPropagate::biocGateDecisions()`)
-and accepts the object as `checks =`, so the file is fetched once.
+The registry runs a propagation gate on r-universe builds: it checks the
+build status, the check results on each platform family, the version bump
+and the dependencies, and publishes the new version only if every rule
+passes.
+
+`biocCheckResults()` gives the r-universe check result of each package on
+each build configuration, and `biocGateDecisions()` the rules that decided
+whether each package propagates. Both read the registry's `checks.json`;
+fetch it once with `biocChecksData()` and pass it as `checks`:
 
 ```{r checks}
 x <- biocChecksData("release", "software")
 x
-limma <- x$software$limma
-limma$gate$propagate
-configs <- vapply(limma$jobs, `[[`, character(1), "config")
-checks <- vapply(limma$jobs, `[[`, character(1), "check")
-setNames(checks, configs)
+res <- biocCheckResults(checks = x, packages = "limma")
+res[, c("config", "r", "check", "gating", "propagate")]
+
+gate <- biocGateDecisions(checks = x)
+## packages that do not propagate, and why
+head(gate[!gate[["ok"]], c("Package", "rule", "detail")])
+```
+
+`biocPkgRegistryInfo()` summarises one package: what is published, the
+gate's verdict and any failing build configurations.
+
+```{r info}
+biocPkgRegistryInfo("limma")
+```
+
+The object from `biocChecksData()` is the parsed `checks.json`, for code
+that needs fields the tables leave out:
+
+```{r checks-raw}
+limma <- x[["software"]][["limma"]]
+limma[["gate"]][["propagate"]]
+configs <- vapply(limma[["jobs"]], `[[`, character(1), "config")
 ```
 
 # Build jobs
@@ -98,7 +118,7 @@ dependencies whose versions changed since the last passing job of the same
 configuration, a quick way to find what broke a build.
 
 ```{r jobs}
-job <- limma$jobs[[match("linux-release-x86_64", configs)]]$job
+job <- limma[["jobs"]][[match("linux-release-x86_64", configs)]][["job"]]
 head(biocJobCheckLog(job), 10)
 biocJobDepsDiff(job)
 ```

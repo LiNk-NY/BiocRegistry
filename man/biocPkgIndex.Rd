@@ -42,8 +42,7 @@ cached; see the \emph{Caching} section of \link{registry}.
 
 The index lists the packages the registry currently publishes. A package
 that the propagation gate blocked in this version, and that has no
-earlier publication, is absent (\code{BiocPropagate::biocGateDecisions()}
-says why), so the index can have fewer packages than
+earlier publication, is absent (\code{\link[=biocGateDecisions]{biocGateDecisions()}} says why), so the index can have fewer packages than
 \code{BiocPkgTools::biocPkgList()}.
 
 Reverse dependencies (\code{dependsOnMe}, \code{importsMe}, \code{suggestsMe},
@@ -60,8 +59,10 @@ idx$importsMe[[match("limma", idx$Package)]]
 }
 \seealso{
 Other registry:
+\code{\link[=biocCheckResults]{biocCheckResults()}},
 \code{\link[=biocChecksData]{biocChecksData()}},
 \code{\link[=biocJob]{biocJob()}},
+\code{\link[=biocPkgRegistryInfo]{biocPkgRegistryInfo()}},
 \code{\link[=biocRegistryVersions]{biocRegistryVersions()}},
 \code{\link[=registryURL]{registryURL()}}
 }

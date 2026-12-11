@@ -1,7 +1,7 @@
 Package: BiocRegistry
 Type: Package
 Title: Client for the Bioconductor Package Registry
-Version: 0.99.0
+Version: 0.99.1
 Authors@R: person(
     "Marcel", "Ramos", , "marcel.ramos@sph.cuny.edu", c("aut", "cre"),
     c(ORCID = "0000-0002-3242-0582")
@@ -10,8 +10,8 @@ Description: Reads the Bioconductor registry, which serves package metadata,
     dependencies and reverse dependencies, r-universe check results and
     propagation decisions as a few JSON files per Bioconductor version. Meant
     for developers of tools built on the registry: returns the package index
-    as a tidy table, the check results and propagation decisions as parsed,
-    details of r-universe build jobs (check logs and the dependency versions
+    as a tidy table, the check results and propagation decisions as parsed
+    and as tables, one package's registry record, details of r-universe build jobs (check logs and the dependency versions
     they were built against), and low-level helpers to reach any registry
     endpoint. The registry is experimental.
 License: Artistic-2.0

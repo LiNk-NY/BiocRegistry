@@ -20,9 +20,11 @@ biocRegistryVersions()
 }
 \seealso{
 Other registry:
+\code{\link[=biocCheckResults]{biocCheckResults()}},
 \code{\link[=biocChecksData]{biocChecksData()}},
 \code{\link[=biocJob]{biocJob()}},
 \code{\link[=biocPkgIndex]{biocPkgIndex()}},
+\code{\link[=biocPkgRegistryInfo]{biocPkgRegistryInfo()}},
 \code{\link[=registryURL]{registryURL()}}
 }
 \concept{registry}

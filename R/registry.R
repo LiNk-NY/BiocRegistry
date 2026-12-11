@@ -8,8 +8,9 @@
 #' version, so there is no need to download and parse `VIEWS`, `PACKAGES`
 #' and `BUILD_STATUS_DB.txt`. [registryJSON()] reaches any other endpoint.
 #'
-#' For user-facing tables of check results and propagation decisions, see the
-#' BiocPropagate package, which is built on BiocRegistry.
+#' [biocCheckResults()] and [biocGateDecisions()] turn check results and
+#' propagation decisions into tables, and [biocPkgRegistryInfo()] summarises
+#' one package's record.
 #'
 #' **The package is experimental.** The registry is a shadow deployment:
 #' nothing reads from it yet, its hostname will change, and fields may be
@@ -35,8 +36,7 @@
 #' To avoid fetching a file twice:
 #' * fetch check results once with [biocChecksData()] and pass the result to
 #'   every function that needs it, e.g. as `checks =` to
-#'   `BiocPropagate::biocCheckResults()` and
-#'   `BiocPropagate::biocGateDecisions()`;
+#'   [biocCheckResults()] and [biocGateDecisions()];
 #' * long-running consumers, such as Shiny apps, should cache results
 #'   themselves (e.g. with `shiny::bindCache()`), where the right lifetime
 #'   is known.
@@ -198,6 +198,11 @@
     if (is.null(v) || !length(v)) NA else as.logical(v[[1L]])
 }
 
+.reg_num <- function(x, field) {
+    v <- x[[field]]
+    if (is.null(v) || !length(v)) NA_real_ else as.numeric(v[[1L]])
+}
+
 .reg_chrv <- function(x, field) {
     v <- x[[field]]
     if (is.null(v))
@@ -212,6 +217,15 @@
         return(NA_character_)
     v <- v[[1L]]
     if (is.numeric(v)) formatC(v, format = "f", digits = 0) else as.character(v)
+}
+
+## ISO 8601 timestamps in UTC to POSIXct; "" gives NA
+.reg_time <- function(x) {
+    x[!nzchar(x)] <- NA_character_
+    as.POSIXct(
+        sub("(\\.[0-9]+)?(Z|[+-]00:?00)$", "", x),
+        format = "%Y-%m-%dT%H:%M:%S", tz = "UTC"
+    )
 }
 
 #' Low-level access to the Bioconductor registry (experimental)

@@ -22,9 +22,8 @@
 #' configuration.
 #'
 #' This is the raw data. For tables of check results and gate decisions, see
-#' `BiocPropagate::biocCheckResults()` and `BiocPropagate::biocGateDecisions()`,
-#' which accept the object returned here as `checks =`, so the file is
-#' fetched once for both.
+#' [biocCheckResults()] and [biocGateDecisions()], which accept the object
+#' returned here as `checks =`, so the file is fetched once for both.
 #'
 #' @inheritParams biocPkgIndex
 #'
